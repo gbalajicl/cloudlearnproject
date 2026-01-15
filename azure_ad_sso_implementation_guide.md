@@ -1,64 +1,88 @@
-# Azure AD SSO Implementation Guide with App Service
-
-## Overview
-Azure Active Directory (Azure AD) Single Sign-On (SSO) allows users to authenticate with multiple applications using a single set of credentials. This guide provides step-by-step instructions to implement Azure AD SSO with Azure App Services.
+# Azure AD SSO Implementation Guide
 
 ## Table of Contents
-1. Introduction
-2. Architecture Diagram
-3. Prerequisites
-4. Steps for Implementation
-   - Step 1: Create an Azure AD Tenant
-   - Step 2: Register the Application
-   - Step 3: Configure App Service for SSO
-   - Step 4: Update Application Code
-   - Step 5: Test the SSO Setup
-5. Best Practices
-6. Security Guidelines
-7. Conclusion
+1. [Introduction](#introduction)
+2. [Azure AD Registration](#azure-ad-registration)
+3. [App Service Authentication Configuration](#app-service-authentication-configuration)
+4. [Code Examples](#code-examples)
+   - [index.html](#indexhtml)
+   - [Login Functionality](#login-functionality)
+   - [Logout Functionality](#logout-functionality)
+5. [Service Principal Configuration](#service-principal-configuration)
+6. [Azure CLI Commands](#azure-cli-commands)
 
-## 1. Introduction
-Azure AD SSO simplifies the user experience by allowing seamless authentication across multiple services.
+## Introduction
+This guide provides a comprehensive overview of implementing Single Sign-On (SSO) using Azure Active Directory (Azure AD).
 
-## 2. Architecture Diagram
-![Architecture Diagram](url_to_architecture_diagram)
+## Azure AD Registration
+To begin, you need to register your application in Azure AD:
+- Navigate to the [Azure Portal](https://portal.azure.com/).
+- Go to `Azure Active Directory > App registrations > New registration`.
+  - Provide a name for your application.
+  - Choose the supported account types.
+  - Specify the redirect URI (e.g., `https://yourapp.azurewebsites.net/signin-oidc`).
+  - Click `Register`.
 
-## 3. Prerequisites
-- An Azure account
-- Access to Azure Portal
-- Basic understanding of Azure services
+## App Service Authentication Configuration
+To configure the App Service for Azure AD authentication:
+- In the Azure Portal, navigate to your App Service.
+- Under the `Settings` section, click on `Authentication / Authorization`.
+- Click on `Add identity provider` and select `Microsoft`.
+- Configure the settings as per your Azure AD application details:
+  - Client ID
+  - Client Secret
+  - Authorization API
+  - And select appropriate permissions.
 
-## 4. Steps for Implementation
+## Code Examples
+### index.html
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSO Implementation</title>
+</head>
+<body>
+    <h1>Welcome to SSO Implementation</h1>
+    <button onclick="login()">Login</button>
+    <button onclick="logout()">Logout</button>
+</body>
 
-### Step 1: Create an Azure AD Tenant
-1. Log in to the Azure Portal.
-2. Navigate to "Azure Active Directory".
-3. Click on “Create a tenant”.
+<script>
+function login() {
+    window.location.href = '/signin-oidc';
+}
 
-### Step 2: Register the Application
-1. In Azure AD, navigate to “App registrations”.
-2. Click “New registration”.
-3. Fill in the application details and set the redirect URL.
+function logout() {
+    window.location.href = '/signout-oidc';
+}
+</script>
+</html>
+```
 
-### Step 3: Configure App Service for SSO
-1. Navigate to your App Service in the Azure Portal.
-2. Select "Authentication" and then "Add identity provider".
-3. Choose Azure Active Directory and select the registered application.
+### Login Functionality
+The login functionality will redirect users to the Azure AD login page, where they can enter their credentials and authenticate.
 
-### Step 4: Update Application Code
-- Implement the authentication library in your application.
-- Follow the specific instructions for linking your app to Azure AD.
+### Logout Functionality
+The logout functionality will redirect users to sign-out from Azure AD and your application.
 
-### Step 5: Test the SSO Setup
-- Access your application to verify the SSO functionality.
+## Service Principal Configuration
+- When you register an application in Azure AD, a Service Principal is automatically created. This represents the application in Azure AD. Ensure that your application has the necessary API permissions assigned.
 
-## 5. Best Practices
-- Regularly update dependencies.
-- Monitor and log authentication events.
+## Azure CLI Commands
+Here are some useful Azure CLI commands for managing your Azure AD and Application:
+- **To create an Azure AD application:**
+```shell
+az ad app create --display-name "YourAppName" --identifier-uris "https://yourapp.azurewebsites.net" --reply-urls "https://yourapp.azurewebsites.net/signin-oidc"
+```
+- **To create a Service Principal:**
+```shell
+az ad sp create --id <ApplicationId>
+```
+- **To assign permissions:**
+```shell
+az ad app permission add --id <ApplicationId> --api <ApiId> --api-permissions <permissions>
+```
 
-## 6. Security Guidelines
-- Use HTTPS for secure communication.
-- Implement multi-factor authentication (MFA).
-
-## 7. Conclusion
-By following these steps, you can successfully implement Azure AD SSO for your App Service, enhancing user experience and security.
