@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CloudLearnApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+962a4e9503755fc4c7ff77ac366ef45686efc404")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+188b1282d266074a5f91ff11e6e43d640c277122")]
 [assembly: System.Reflection.AssemblyProductAttribute("CloudLearnApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CloudLearnApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
